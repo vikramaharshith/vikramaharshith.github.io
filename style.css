@@ -1985,3 +1985,50 @@ h1>span:first-child {
   }
 
 }
+
+/* Sweep an iridescent highlight across each heading as it enters the viewport. */
+@supports (animation-timeline: view()) and (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > :is(.section, .contact-section) h2 {
+      background-image: linear-gradient(
+        105deg,
+        currentColor 35%,
+        #b99aff 45%,
+        #efffff 50%,
+        #8aefff 53%,
+        #d1b4ff 58%,
+        currentColor 66%
+      );
+      background-size: 320% 100%;
+      background-position: 100% 50%;
+      background-repeat: no-repeat;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: crystal-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+
+    @media (forced-colors: active) {
+      main > :is(.section, .contact-section) h2 {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes crystal-reveal {
+  from {
+    background-position: 100% 50%;
+    opacity: .8;
+    translate: 0 .18em;
+  }
+
+  to {
+    background-position: 0% 50%;
+    opacity: 1;
+    translate: 0 0;
+  }
+}
